@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FCF9FF;
+    color: #241634;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #FCF9FF;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sceneEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes equalizerDance {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes heartFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.7);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 12px), -140px, 0) scale(1.15);
+  }
+}
+
+@keyframes smokePuff {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(4px, -26px, 0) scale(1.5);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flameFlicker 0.9s ease-in-out infinite;
+}
+
+.animate-scene-enter {
+  animation: sceneEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: equalizerDance 0.75s ease-in-out infinite;
+}
+
+.animate-heart-rise {
+  animation: heartFloatUp 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-smoke-puff {
+  animation: smokePuff 0.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-gentle,
+  .animate-flame,
+  .animate-eq-bar {
+    animation: none !important;
+  }
+
+  .animate-scene-enter {
+    animation-duration: 150ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Cumple Deysi",
+  "description": "Una experiencia digital interactiva, festiva y personal para celebrar el cumpleaños de Deysi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
